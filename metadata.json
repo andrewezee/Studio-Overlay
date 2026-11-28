@@ -1,0 +1,5 @@
+{
+  "name": "Roamies",
+  "description": "A little AI buddy that lives on your screen, talks in its own voice, keeps track of reminders, and draws on screen.",
+  "requestFramePermissions": []
+}

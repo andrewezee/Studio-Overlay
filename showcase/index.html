@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roamies</title>
+<meta name="description" content="A little AI buddy that lives on your screen, talks in its own voice, keeps track of reminders, and draws on screen.">
+<meta property="og:title" content="Roamies">
+<meta property="og:description" content="A little AI buddy that lives on your screen, talks in its own voice, keeps track of reminders, and draws on screen.">
+<link rel="stylesheet" href="onboarding/onboarding.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="stage" aria-hidden="true">
+    <div class="pad"></div>
+  </aside>
+
+  <main class="panel">
+    <header class="top">
+      <p class="count">ROAMIES WEB SHOWCASE</p>
+    </header>
+
+    <section class="step" aria-labelledby="h-home">
+      <h1 id="h-home">Roamies</h1>
+      <p class="lead">A little AI buddy that lives on your screen, talks in its own voice, keeps track of reminders, and draws on screen.</p>
+      <ul class="rows">
+        <li class="px row">
+          <div>
+            <h2>Roamies Panel</h2>
+            <p>Settings, memory, models, appearance, and live avatar preview.</p>
+          </div>
+          <button class="px btn primary" type="button" onclick="location.href='panel/'">Open Panel</button>
+        </li>
+        <li class="px row">
+          <div>
+            <h2>Setup Guide</h2>
+            <p>Interactive onboarding walkthrough and capability showcase.</p>
+          </div>
+          <button class="px btn ghost" type="button" onclick="location.href='onboarding/'">Open Guide</button>
+        </li>
+        <li class="px row">
+          <div>
+            <h2>Desktop Canvas</h2>
+            <p>Interactive roaming Sidekick and glowing ink canvas.</p>
+          </div>
+          <button class="px btn ghost" type="button" onclick="location.href='desktop.html'">Open Desktop</button>
+        </li>
+      </ul>
+      <p class="note">Browser preview mode uses the showcase's built-in interactive preview data. Native macOS, Windows, and Linux desktop helpers require the Tauri desktop app.</p>
+    </section>
+  </main>
+</div>
+
+<canvas class="roamie" id="roamie" aria-hidden="true"></canvas>
+<script src="roamies/core.js"></script>
+<script src="roamies/sfx.js"></script>
+<script src="roamies/jarvis.js"></script>
+<script src="roamies/people.js"></script>
+<script src="roamies/10-dither.js"></script>
+<script>
+(() => {
+  const canvas = document.getElementById('roamie');
+  if (!canvas || !window.Roamie?.ditherKit) return;
+  const ctx = canvas.getContext('2d');
+  let W = innerWidth || 0, H = innerHeight || 0, dpr = 1;
+  const env = { w: W, h: H, dpr, t: 0, unit: 330, transparent: true, spawn: { x: 150, y: 330 }, safe: { left: 30, right: Math.max(0, W - 290), top: 70, bottom: 50 }, mouse: { x: 0, y: 0, inside: false, active: false }, sleepy: 0, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  const sidekick = Roamie.ditherKit({ id: 'home-guide', label: 'Roamie', matrix: true, pixel: 1.3, glow: 0.55, speed: 80, pal: [[4, 16, 18], [14, 92, 96], [40, 196, 184], [120, 255, 226], [230, 255, 250]] }).create(env);
+  sidekick.mover.anchor = { x: 150, y: 330, r: 6 };
+  const resize = () => {
+    W = innerWidth || 0; H = innerHeight || 0; dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
+    env.w = W; env.h = H; env.dpr = dpr; env.safe.right = Math.max(0, W - 290);
+    sidekick.resize(env);
+  };
+  addEventListener('resize', resize);
+  addEventListener('pointermove', (e) => { env.mouse.x = e.clientX; env.mouse.y = e.clientY; env.mouse.inside = true; env.mouse.active = true; }, { passive: true });
+  document.addEventListener('mouseleave', () => { env.mouse.active = false; });
+  resize();
+  let last = performance.now();
+  const frame = (now) => {
+    if (innerWidth !== W || innerHeight !== H) resize();
+    const dt = Math.min(1 / 30, (now - last) / 1000);
+    last = now; env.t += dt;
+    if (W > 0 && H > 0) {
+      sidekick.update(dt, env);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sidekick.draw(ctx, env);
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
