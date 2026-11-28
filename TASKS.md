@@ -51,7 +51,7 @@
 
 ### Priority: High
 
-- [ ] Write basic unit tests for `roamies/core.js` math helpers (clamp, lerp, damp, angDamp, rand, unit, setSafe)
+- [x] Write basic unit tests for `roamies/core.js` math helpers (clamp, lerp, damp, angDamp, rand, unit, setSafe)
 - [ ] Write unit tests for `roamies/core.js` Spring and Mover logic
 - [ ] Implement a test suite for the `sfx.js` synthesis engine
 - [ ] Add automated integration tests for the Node.js server health check and static file serving
@@ -72,4 +72,5 @@
 ## 4. Completed Log
 
 *(Agent appends 1-line summaries here so you can review everything in the morning)*
+- Added basic unit tests for `roamies/core.js` math helpers (clamp, lerp, damp, angDamp, rand, unit, setSafe); wired `npm test` via `node --test`.
 -
