@@ -72,7 +72,13 @@
     env.w = W; env.h = H; env.dpr = dpr; env.safe.right = Math.max(0, W - 290);
     sidekick.resize(env);
   };
-  addEventListener('resize', resize);
+  
+  // Use requestAnimationFrame to throttle resize events
+  let resizeTimeout = null;
+  addEventListener('resize', () => {
+    if (resizeTimeout) cancelAnimationFrame(resizeTimeout);
+    resizeTimeout = requestAnimationFrame(resize);
+  });
   addEventListener('pointermove', (e) => { env.mouse.x = e.clientX; env.mouse.y = e.clientY; env.mouse.inside = true; env.mouse.active = true; }, { passive: true });
   document.addEventListener('mouseleave', () => { env.mouse.active = false; });
   resize();

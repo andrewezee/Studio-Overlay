@@ -7,7 +7,12 @@
   const GAP = { hop: 0.12, stomp: 0.2, bonk: 0.14, pip: 0.08, snore: 1, blip: 0.05, tick: 0.2, key: 0.03, scribble: 0.06, ping: 0.08 };
   let live = null, enabled = true, unlocked = false, volume = 1;
   const LEVEL = 0.22;
-  try { enabled = localStorage.getItem(KEY) !== 'off'; } catch {}
+  try {
+    enabled = localStorage.getItem(KEY) !== 'off';
+  } catch (e) {
+    console.warn('LocalStorage unavailable, sounds will use default settings.');
+    enabled = true;
+  }
   const last = {};
 
   const rig = (ac, dest) => {
