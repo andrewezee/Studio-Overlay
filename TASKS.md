@@ -72,5 +72,6 @@
 ## 4. Completed Log
 
 *(Agent appends 1-line summaries here so you can review everything in the morning)*
+
 - Added basic unit tests for `roamies/core.js` math helpers (clamp, lerp, damp, angDamp, rand, unit, setSafe); wired `npm test` via `node --test`.
 -
