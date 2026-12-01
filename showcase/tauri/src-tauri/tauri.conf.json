@@ -25,7 +25,8 @@
       "icons/icon.ico"
     ],
     "resources": {
-      "../sidecar/dist/": "sidecar/"
+      "../sidecar/dist/": "sidecar/",
+      "src-tauri/onnxruntime/": "onnxruntime/"
     },
     "macOS": {
       "minimumSystemVersion": "13.5"
